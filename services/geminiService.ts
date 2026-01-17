@@ -132,11 +132,12 @@ export async function analyzeTradingChart(base64ImageData: string, mimeType: str
             }
         });
         
-        if (!response.text) {
+        const text = response.text;
+        if (!text) {
              throw new Error("Received an empty response from the AI. The chart might be unclear or not a trading chart.");
         }
 
-        const jsonText = response.text.trim();
+        const jsonText = text.trim();
         const parsedResult: AnalysisResult = JSON.parse(jsonText);
         return parsedResult;
 
